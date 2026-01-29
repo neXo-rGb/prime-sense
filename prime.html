@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Prime Sense</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    /* Transição suave para cores e efeitos */
+    transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease, border 0.3s ease;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #0a0a0a, #151515);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* ===== INTRO ===== */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.intro-logo {
+    font-size: 72px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.intro-prime {
+    background: linear-gradient(270deg, #ffd000, #ff8c00, #ffd000);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: primeGlow 3s infinite linear, primeEnter 0.8s ease forwards;
+}
+
+.intro-sense {
+    color: white;
+    margin-left: 12px;
+    opacity: 0;
+    animation: senseEnter 0.8s ease forwards;
+    animation-delay: 1s;
+}
+
+/* FLASH FINAL */
+.flash {
+    animation: flashImpact 0.15s ease forwards;
+}
+
+@keyframes flashImpact {
+    from { background: #0a0a0a; }
+    to { background: white; }
+}
+
+@keyframes primeEnter {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes senseEnter {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== LOGO FIXO ===== */
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    display: flex;
+    z-index: 100;
+}
+
+.logo .prime {
+    background: linear-gradient(270deg, #ffd000, #ff8c00, #ffd000);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: primeGlow 3s infinite linear;
+}
+
+.logo .sense {
+    color: white;
+    margin-left: 6px;
+}
+
+/* ===== NAVEGAÇÃO SUPERIOR (PÓS-LOGIN) ===== */
+#main-nav {
+    position: absolute;
+    top: 30px;
+    display: none; /* Escondido inicialmente */
+    gap: 40px;
+    z-index: 101;
+}
+
+.nav-item {
+    color: #ffd000;
+    font-weight: 600;
+    font-size: 18px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.nav-item:hover {
+    color: white;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    width: 900px;
+    height: 520px;
+    display: flex;
+    background: #0f0f0f;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(255, 170, 0, 0.25);
+    opacity: 0;
+    transition: 0.5s;
+    position: relative;
+}
+
+/* ANIMAÇÃO SHAKE VERMELHO */
+.shake-error {
+    animation: shakeAnim 0.4s ease-in-out;
+    border: 2px solid #ff0000 !important;
+}
+
+@keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-15px); }
+    50% { transform: translateX(15px); }
+    75% { transform: translateX(-15px); }
+}
+
+/* ===== LEFT ===== */
+.left {
+    width: 45%;
+    background: linear-gradient(160deg, #ffb300, #ff6a00);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ===== RIGHT ===== */
+.right {
+    width: 55%;
+    padding: 40px;
+    position: relative;
+}
+
+/* INPUTS */
+.input-box {
+    display: flex;
+    align-items: center;
+    background: #1b1b1b;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    padding: 12px;
+}
+
+.input-box span {
+    font-size: 18px;
+    margin-right: 10px;
+    opacity: 0.7;
+}
+
+.input-box input {
+    background: none;
+    border: none;
+    outline: none;
+    color: white;
+    width: 100%;
+}
+
+/* BOTÃO */
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffb300, #ff6a00);
+    font-weight: 600;
+    cursor: pointer;
+    color: black;
+}
+
+/* TEXTO LED */
+.switch {
+    margin-top: 15px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 500;
+    animation: led 2s infinite;
+}
+
+@keyframes led {
+    0% { color: #ffd000; }
+    50% { color: white; }
+    100% { color: #ffd000; }
+}
+
+/* ===== PÁGINA DA LOJA ===== */
+#shop-content {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.shop-item {
+    background: #000; /* Fundo Preto */
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #222;
+    text-align: center;
+    cursor: pointer;
+}
+
+.shop-item:hover {
+    border-color: #ffd000;
+}
+
+.item-name {
+    color: #ffd000; /* Amarelo */
+    font-weight: 600;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+/* Quando passa o mouse no card, o nome fica branco */
+.shop-item:hover .item-name {
+    color: white;
+}
+
+.item-price {
+    color: white; /* Preço Branco */
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.lifetime-card {
+    grid-column: span 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes primeGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <div class="intro-logo">
+        <span class="intro-prime">PRIME</span>
+        <span class="intro-sense">SENSE</span>
+    </div>
+</div>
+
+<div class="logo">
+    <span class="prime">PRIME</span>
+    <span class="sense">SENSE</span>
+</div>
+
+<nav id="main-nav">
+    <div class="nav-item" onclick="showTab('shop-content')">LOJA</div>
+    <div class="nav-item" onclick="showTab('sub-content')">ASSINATURAS</div>
+    <div class="nav-item" onclick="showTab('updates-content')">ATUALIZAÇÕES</div>
+</nav>
+
+<div class="container" id="container-box">
+    <div class="left" id="side-panel">
+        <h1>RAGE CLIENT</h1>
+        <p>Cheat premium com foco em desempenho extremo.</p>
+    </div>
+
+    <div class="right" id="main-content">
+
+        <div id="login">
+            <h2>Login</h2>
+            <div class="input-box"><span>👤</span><input type="text" placeholder="Usuário"></div>
+            <div class="input-box"><span>🔒</span><input type="password" placeholder="Senha"></div>
+            <button class="login-btn" onclick="simulateLogin()">Entrar</button>
+            <div class="switch" onclick="toggle()">Ainda não tem conta? Registre-se</div>
+        </div>
+
+        <div id="register" class="hidden">
+            <h2>Cadastro</h2>
+            <div class="input-box"><span>👤</span><input type="text" placeholder="Usuário"></div>
+            <div class="input-box"><span>📧</span><input type="email" placeholder="Email"></div>
+            <div class="input-box"><span>🔒</span><input type="password" placeholder="Senha"></div>
+            <div class="input-box"><span>🔒</span><input type="password" placeholder="Confirmar senha"></div>
+            <button class="login-btn" onclick="simulateRegister()">Criar conta</button>
+            <div class="switch" onclick="toggle()">Já tem conta? Entrar</div>
+        </div>
+
+        <div id="shop-content" class="hidden">
+            <h2 style="color: #ffd000">LOJA</h2>
+            <div class="shop-grid">
+                <div class="shop-item"><div class="item-name">1 DIA</div><div class="item-price">R$ 10,00</div></div>
+                <div class="shop-item"><div class="item-name">7 DIAS</div><div class="item-price">R$ 20,00</div></div>
+                <div class="shop-item"><div class="item-name">30 DIAS</div><div class="item-price">R$ 45,00</div></div>
+                <div class="shop-item"><div class="item-name">1 ANO</div><div class="item-price">R$ 200,00</div></div>
+                <div class="shop-item lifetime-card"><div class="item-name">LIFETIME</div><div class="item-price">R$ 350,00</div></div>
+            </div>
+        </div>
+
+        <div id="sub-content" class="hidden">
+            <h2 style="color: #ffd000">ASSINATURAS</h2>
+            <p>Você não possui assinaturas ativas no momento.</p>
+        </div>
+
+        <div id="updates-content" class="hidden">
+            <h2 style="color: #ffd000">ATUALIZAÇÕES</h2>
+            <p>Versão 2.0 liberada: Novo bypass e otimização de FPS.</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+window.onload = () => {
+    setTimeout(() => {
+        document.getElementById('intro').classList.add('flash');
+    }, 2200);
+
+    setTimeout(() => {
+        document.getElementById('intro').style.display = 'none';
+        document.querySelector('.container').style.opacity = '1';
+    }, 2400);
+}
+
+function toggle() {
+    document.getElementById('login').classList.toggle('hidden');
+    document.getElementById('register').classList.toggle('hidden');
+}
+
+// Função para o Shake Vermelho (Pode chamar em caso de erro)
+function triggerError() {
+    const box = document.getElementById('container-box');
+    box.classList.add('shake-error');
+    setTimeout(() => box.classList.remove('shake-error'), 400);
+}
+
+// Simular Login/Registro para ir para a Loja
+function simulateLogin() {
+    // Aqui simulamos uma transição de sucesso
+    goToDashboard();
+}
+
+function simulateRegister() {
+    // Ao registrar, vai para a tela principal (Loja)
+    goToDashboard();
+}
+
+function goToDashboard() {
+    // Esconde telas de login/cadastro e painel lateral
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('register').classList.add('hidden');
+    document.getElementById('side-panel').classList.add('hidden');
+    
+    // Ajusta o painel da direita para ocupar tudo
+    document.getElementById('main-content').style.width = "100%";
+    
+    // Mostra o Menu e a Aba da Loja
+    document.getElementById('main-nav').style.display = "flex";
+    showTab('shop-content');
+}
+
+function showTab(tabId) {
+    // Esconde todas as abas
+    const tabs = ['shop-content', 'sub-content', 'updates-content'];
+    tabs.forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+        document.getElementById(id).style.display = "none";
+    });
+    
+    // Mostra a aba clicada
+    const activeTab = document.getElementById(tabId);
+    activeTab.classList.remove('hidden');
+    activeTab.style.display = "flex";
+}
+</script>
+
+</body>
+</html>
+
+
+
